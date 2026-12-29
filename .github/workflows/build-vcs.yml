@@ -30,7 +30,7 @@ jobs:
         run: |
           $exe = Get-ChildItem tools/ShaderCompile -Recurse -Filter ShaderCompile.exe | Select-Object -First 1
           if (-not $exe) { throw "ShaderCompile.exe not found" }
-          & $exe.FullName -ver 30 -shaderdir src/shaders src/shaders/hrx_rt_gate0_ps30.fxc src/shaders/hrx_rt_gate0_vs30.fxc 2>&1 | Tee-Object -FilePath build.log -Append
+          & $exe.FullName -ver 30 -shaderpath src/shaders src/shaders/hrx_rt_gate0_ps30.fxc src/shaders/hrx_rt_gate0_vs30.fxc 2>&1 | Tee-Object -FilePath build.log -Append
 
       - name: Collect output
         shell: pwsh
