@@ -1,0 +1,47 @@
+name: build-vcs
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get ShaderCompile (SCell555, standalone)
+        run: git clone --depth 1 https://github.com/SCell555/ShaderCompile.git tools/ShaderCompile
+
+      - name: Build ShaderCompile
+        shell: pwsh
+        run: |
+          cmake -S tools/ShaderCompile -B tools/ShaderCompile/build -A x64 2>&1 | Tee-Object -FilePath build.log -Append
+          cmake --build tools/ShaderCompile/build --config Release 2>&1 | Tee-Object -FilePath build.log -Append
+
+      - name: Find fxc and ShaderCompile (for the log)
+        shell: pwsh
+        run: |
+          Get-ChildItem "C:\Program Files (x86)\Windows Kits" -Recurse -Filter fxc.exe -ErrorAction SilentlyContinue | Select-Object -First 3 -ExpandProperty FullName | Tee-Object -FilePath build.log -Append
+          Get-ChildItem tools/ShaderCompile -Recurse -Filter ShaderCompile.exe | Select-Object -ExpandProperty FullName | Tee-Object -FilePath build.log -Append
+
+      - name: Compile shaders to .vcs
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem tools/ShaderCompile -Recurse -Filter ShaderCompile.exe | Select-Object -First 1
+          if (-not $exe) { throw "ShaderCompile.exe not found" }
+          & $exe.FullName -ver 30 -shaderdir src/shaders src/shaders/hrx_rt_gate0_ps30.fxc src/shaders/hrx_rt_gate0_vs30.fxc 2>&1 | Tee-Object -FilePath build.log -Append
+
+      - name: Collect output
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Get-ChildItem -Recurse -Filter *.vcs | ForEach-Object { Copy-Item $_.FullName out/ }
+          Get-ChildItem out | Format-Table Name, Length | Out-String | Tee-Object -FilePath build.log -Append
+          Copy-Item build.log out/
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate0-vcs
+          path: out/

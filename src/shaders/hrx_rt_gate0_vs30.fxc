@@ -1,0 +1,21 @@
+// Gate 0: fullscreen pass-through vertex shader.
+// Assumes the quad is already in clip space (like screenspace_general). Verified only on device.
+struct VS_INPUT
+{
+	float4 vPos : POSITION;
+	float2 vTex : TEXCOORD0;
+};
+
+struct VS_OUTPUT
+{
+	float4 oPos : POSITION;
+	float2 oTex : TEXCOORD0;
+};
+
+VS_OUTPUT main(VS_INPUT i)
+{
+	VS_OUTPUT o;
+	o.oPos = i.vPos;
+	o.oTex = i.vTex;
+	return o;
+}

@@ -1,0 +1,5 @@
+// Gate 0: solid red. Only checks: compile -> load in GMod -> draw.
+float4 main() : COLOR
+{
+	return float4(1.0, 0.0, 0.0, 1.0);
+}
