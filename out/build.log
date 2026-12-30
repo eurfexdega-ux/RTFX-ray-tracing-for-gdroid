@@ -1,0 +1,92 @@
+-- Building for: Visual Studio 18 2026
+-- The CXX compiler identification is MSVC 19.52.37032.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning (deprecated) at shared/re2/CMakeLists.txt:6 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Configuring done (15.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/a/RTFX-ray-tracing-for-gdroid/RTFX-ray-tracing-for-gdroid/tools/ShaderCompile/build
+MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/RTFX-ray-tracing-for-gdroid/RTFX-ray-tracing-for-gdroid/tools/ShaderCompile/shared/re2/CMakeLists.txt
+  bitstate.cc
+  compile.cc
+  dfa.cc
+  filtered_re2.cc
+  mimics_pcre.cc
+  nfa.cc
+  onepass.cc
+  parse.cc
+  perl_groups.cc
+  prefilter.cc
+  prefilter_tree.cc
+  prog.cc
+  re2.cc
+  regexp.cc
+  set.cc
+  simplify.cc
+  stringpiece.cc
+  tostring.cc
+  unicode_casefold.cc
+  unicode_groups.cc
+  Generating Code...
+  Compiling...
+  rune.cc
+  strutil.cc
+  Generating Code...
+  re2.vcxproj -> D:\a\RTFX-ray-tracing-for-gdroid\RTFX-ray-tracing-for-gdroid\tools\ShaderCompile\build\shared\re2\Release\re2.lib
+  Building Custom Rule D:/a/RTFX-ray-tracing-for-gdroid/RTFX-ray-tracing-for-gdroid/tools/ShaderCompile/CMakeLists.txt
+  cfgprocessor.cpp
+  d3dxfxc.cpp
+  ShaderCompile.cpp
+  shaderparser.cpp
+  utlbuffer.cpp
+  Generating Code...
+  ShaderCompile.vcxproj -> D:\a\RTFX-ray-tracing-for-gdroid\RTFX-ray-tracing-for-gdroid\tools\ShaderCompile\build\Release\ShaderCompile.exe
+  Building Custom Rule D:/a/RTFX-ray-tracing-for-gdroid/RTFX-ray-tracing-for-gdroid/tools/ShaderCompile/CMakeLists.txt
+C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\arm64\fxc.exe
+C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\fxc.exe
+C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86\fxc.exe
+D:\a\RTFX-ray-tracing-for-gdroid\RTFX-ray-tracing-for-gdroid\tools\ShaderCompile\build\Release\ShaderCompile.exe
+
+Compiling 3 commands  in 3 static combos, setup took 0 seconds.
+
+Compiling rtfx_post_ps30 [ remaining] 0 seconds elapsed (0 c/s, est. remaining 0 seconds)
+
+Writing rtfx_post_ps30...
+mkdir "D:\\a\\RTFX-ray-tracing-for-gdroid\\RTFX-ray-tracing-for-gdroid\\src\\shaders\\shaders\\fxc"
+
+rtfx_post_ps30 0 seconds
+
+Writing hrx_rt_gate0_vs30...
+
+hrx_rt_gate0_vs30 0 seconds
+
+Writing hrx_rt_gate0_ps30...
+
+hrx_rt_gate0_ps30 0 seconds
+
+
+
+0 seconds elapsed
+
+Name                  Length
+----                  ------
+hrx_rt_gate0_ps30.vcs    179
+hrx_rt_gate0_vs30.vcs    192
+rtfx_post_ps30.vcs       331
+
+
