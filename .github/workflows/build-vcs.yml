@@ -1,5 +1,8 @@
 name: build-vcs
 
+permissions:
+  contents: write
+
 on:
   push:
   workflow_dispatch:
@@ -30,7 +33,7 @@ jobs:
         run: |
           $exe = Get-ChildItem tools/ShaderCompile -Recurse -Filter ShaderCompile.exe | Select-Object -First 1
           if (-not $exe) { throw "ShaderCompile.exe not found" }
-          & $exe.FullName -ver 30 -shaderpath src/shaders src/shaders/hrx_rt_gate0_ps30.fxc src/shaders/hrx_rt_gate0_vs30.fxc 2>&1 | Tee-Object -FilePath build.log -Append
+          & $exe.FullName -ver 30 -shaderpath src/shaders src/shaders/hrx_rt_gate0_ps30.fxc src/shaders/hrx_rt_gate0_vs30.fxc src/shaders/rtfx_post_ps30.fxc 2>&1 | Tee-Object -FilePath build.log -Append
 
       - name: Collect output
         shell: pwsh
@@ -43,5 +46,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gate0-vcs
+          name: rtfx-vcs
           path: out/
+
+      - name: Commit .vcs back to repo (out/)
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f out
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "CI: update out/*.vcs [skip ci]"
+          git push origin HEAD:main
